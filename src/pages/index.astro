@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import StoryCard from "../components/StoryCard.astro";
+import Layout from "../layouts/Layout.astro";
+import { websiteNode } from "../lib/schema";
+import { SECTIONS, articlePath, formatDate, getArticles, sectionPath } from "../lib/site";
+
+// ponytail: the front page caps at 31 stories. Older ones stay reachable from section pages.
+// Add an archive page when a section gets too long to scroll.
+const [lead, ...rest] = (await getArticles()).slice(0, 31);
+const rail = rest.slice(0, 6);
+const more = rest.slice(6);
+---
+
+<Layout schema={[websiteNode()]}>
+  {
+    lead ? (
+      <>
+        <section class:list={["front", { "front-solo": rail.length === 0 }]} aria-label="Top stories">
+          <article class="lead">
+            <a class="kicker" href={sectionPath(lead.data.section)}>
+              {SECTIONS[lead.data.section].label}
+            </a>
+            <h2>
+              <a href={articlePath(lead)}>{lead.data.title}</a>
+            </h2>
+            <p class="dek">{lead.data.description}</p>
+            <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date)}</time>
+            {lead.data.image && (
+              <a href={articlePath(lead)}>
+                <Image
+                  src={lead.data.image}
+                  alt={lead.data.imageAlt ?? ""}
+                  widths={[640, 960, 1280, 1600]}
+                  sizes="(min-width: 60rem) 66vw, 100vw"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </a>
+            )}
+          </article>
+          {rail.length > 0 && (
+            <aside class="rail" aria-label="Latest stories">
+              <h2 class="label">Latest</h2>
+              <ol>
+                {rail.map((article) => (
+                  <li>
+                    <a class="kicker" href={sectionPath(article.data.section)}>
+                      {SECTIONS[article.data.section].label}
+                    </a>
+                    <a class="rail-title" href={articlePath(article)}>
+                      {article.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          )}
+        </section>
+        {more.length > 0 && (
+          <section class="more" aria-labelledby="more-stories">
+            <h2 id="more-stories" class="label">
+              More stories
+            </h2>
+            <div class="stories">
+              {more.map((article) => (
+                <StoryCard article={article} />
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    ) : (
+      <p class="empty">The first stories are on their way.</p>
+    )
+  }
+</Layout>

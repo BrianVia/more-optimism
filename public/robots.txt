@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://more-optimism.com/sitemap-index.xml
+Sitemap: https://more-optimism.com/news-sitemap.xml

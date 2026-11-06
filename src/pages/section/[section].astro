@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from "astro";
+import StoryCard from "../../components/StoryCard.astro";
+import Layout from "../../layouts/Layout.astro";
+import { breadcrumbNode } from "../../lib/schema";
+import {
+  SECTIONS,
+  getArticles,
+  getSections,
+  sectionCardPath,
+  sectionPath,
+  type Article,
+  type Section,
+} from "../../lib/site";
+
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return getSections(articles).map((section) => ({
+    params: { section },
+    props: { section, articles: articles.filter((article) => article.data.section === section) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  section: Section;
+  articles: Article[];
+}
+
+const { section, articles } = Astro.props;
+const { label, description } = SECTIONS[section];
+const schema = [
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: label, path: sectionPath(section) },
+  ]),
+];
+---
+
+<Layout
+  title={`${label} News`}
+  description={description}
+  image={sectionCardPath(section)}
+  schema={schema}
+>
+  <h1 class="section-title">{label}</h1>
+  <p class="dek">{description}</p>
+  <div class="stories">
+    {articles.map((article) => <StoryCard article={article} heading="h2" />)}
+  </div>
+</Layout>

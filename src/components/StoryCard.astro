@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import { SECTIONS, articlePath, formatDate, sectionPath, type Article } from "../lib/site";
+
+interface Props {
+  article: Article;
+  heading?: "h2" | "h3";
+}
+
+const { article, heading: Heading = "h3" } = Astro.props;
+const { title, description, date, section, image, imageAlt } = article.data;
+---
+
+<article class="story">
+  {
+    image && (
+      <a href={articlePath(article)}>
+        <Image src={image} alt={imageAlt ?? ""} widths={[400, 800]} sizes="(min-width: 60rem) 30vw, 100vw" />
+      </a>
+    )
+  }
+  <a class="kicker" href={sectionPath(section)}>{SECTIONS[section].label}</a>
+  <Heading class="story-title"><a href={articlePath(article)}>{title}</a></Heading>
+  <p>{description}</p>
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+</article>

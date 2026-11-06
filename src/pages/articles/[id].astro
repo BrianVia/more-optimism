@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Image, getImage } from "astro:assets";
+import { render } from "astro:content";
+import StoryCard from "../../components/StoryCard.astro";
+import Layout from "../../layouts/Layout.astro";
+import { articleNode, breadcrumbNode } from "../../lib/schema";
+import {
+  SECTIONS,
+  articleCardPath,
+  articlePath,
+  formatDate,
+  getArticles,
+  getRelated,
+  readingMinutes,
+  sectionPath,
+  type Article,
+} from "../../lib/site";
+
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article, related: getRelated(article, articles) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  article: Article;
+  related: Article[];
+}
+
+const { article, related } = Astro.props;
+const { title, description, date, updated, section, author, image, imageAlt, imageCaption } =
+  article.data;
+const { Content } = await render(article);
+
+const crop = async (width: number, height: number) =>
+  image ? (await getImage({ src: image, width, height, fit: "cover", format: "jpeg" })).src : null;
+const shareImage = (await crop(1200, 630)) ?? articleCardPath(article);
+// Google asks for 16:9, 4:3, and 1:1 versions so it can fit any result layout.
+const schemaImages = image
+  ? ((await Promise.all([crop(1600, 900), crop(1200, 900), crop(1200, 1200)])) as string[])
+  : [shareImage];
+const sectionLabel = SECTIONS[section].label;
+const schema = [
+  articleNode(article, schemaImages),
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: sectionLabel, path: sectionPath(section) },
+    { name: title, path: articlePath(article) },
+  ]),
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  image={shareImage}
+  imageAlt={imageAlt}
+  schema={schema}
+  article={{ published: date, modified: updated, section, author }}
+>
+  <article class="article">
+    <header class="article-head">
+      <a class="kicker" href={sectionPath(section)}>{sectionLabel}</a>
+      <h1>{title}</h1>
+      <p class="dek">{description}</p>
+      <p class="byline">
+        {author && <span>By {author}</span>}
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {
+          updated && (
+            <span>
+              Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+            </span>
+          )
+        }
+        <span>{readingMinutes(article)} min read</span>
+      </p>
+    </header>
+    {
+      image && (
+        <figure class="article-image">
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 70rem) 64rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+          {imageCaption && <figcaption>{imageCaption}</figcaption>}
+        </figure>
+      )
+    }
+    <div class="prose"><Content /></div>
+  </article>
+  {
+    related.length > 0 && (
+      <section class="more" aria-labelledby="more-stories">
+        <h2 id="more-stories" class="label">
+          More stories
+        </h2>
+        <div class="stories">
+          {related.map((other) => (
+            <StoryCard article={other} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>
