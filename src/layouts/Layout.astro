@@ -60,8 +60,8 @@ const Wordmark = isHome ? "h1" : "div";
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fbfdfb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e110f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fcc52c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#fcc52c" media="(prefers-color-scheme: dark)" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -98,34 +98,30 @@ const Wordmark = isHome ? "h1" : "div";
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap site-header-inner">
-        <Wordmark class="wordmark">
-          <a href="/"><img src="/favicon.svg" alt="" width="20" height="20" />{SITE_NAME}</a>
-        </Wordmark>
-        {
-          sections.length > 0 && (
-            <nav aria-label="Sections">
-              <ul>
-                {sections.map((section) => (
-                  <li>
-                    <a
-                      href={sectionPath(section)}
-                      aria-current={
-                        Astro.url.pathname === sectionPath(section) ? "page" : undefined
-                      }
-                    >
-                      {SECTIONS[section].label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
+    <header class:list={["masthead", { "masthead-home": isHome }]}>
+      <div class="wrap masthead-inner">
+        <Wordmark class="wordmark"><a href="/">{SITE_NAME}</a></Wordmark>
+        {isHome && <p class="tagline">{TAGLINE}</p>}
       </div>
     </header>
-    {isHome && <p class="wrap tagline">{TAGLINE}</p>}
+    {
+      sections.length > 0 && (
+        <nav class="sections" aria-label="Sections">
+          <ul class="wrap">
+            {sections.map((section) => (
+              <li>
+                <a
+                  href={sectionPath(section)}
+                  aria-current={Astro.url.pathname === sectionPath(section) ? "page" : undefined}
+                >
+                  {SECTIONS[section].label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     <main id="main" class="wrap"><slot /></main>
     <footer class="footer">
       <div class="wrap footer-inner">

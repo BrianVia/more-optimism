@@ -14,6 +14,10 @@ export const SECTIONS: Record<Section, { label: string; description: string }> =
     label: "AI",
     description: "AI news about the tools and research making life better for people.",
   },
+  "data-centers": {
+    label: "Data Centers",
+    description: "News about the data centers powering AI and the communities around them.",
+  },
   technology: {
     label: "Technology",
     description: "Technology news about what is working and who it helps.",

@@ -9,9 +9,9 @@ interface Props {
   title: string;
 }
 
-const PAPER = "#fbfdfb";
-const INK = "#141714";
-const GREEN = "#0a8a4b";
+const SUN = "#fcc52c";
+const INK = "#1c2340";
+const ORANGE = "#a84300";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -52,7 +52,7 @@ export async function GET({ props }: APIContext<Props>) {
         height: 630,
         flexDirection: "column",
         padding: 72,
-        background: PAPER,
+        background: SUN,
         color: INK,
       },
       [
@@ -62,11 +62,11 @@ export async function GET({ props }: APIContext<Props>) {
             key: null,
             props: { src: `data:image/svg+xml;base64,${logo}`, width: 44, height: 44 },
           },
-          "more optimism",
+          "More Optimism",
         ]),
         div({ flexDirection: "column", gap: 20, width: 1056, marginTop: 64 }, [
           kicker
-            ? div({ color: GREEN, fontSize: 30, letterSpacing: "0.05em" }, kicker.toUpperCase())
+            ? div({ color: ORANGE, fontSize: 30, letterSpacing: "0.05em" }, kicker.toUpperCase())
             : null,
           div(
             {

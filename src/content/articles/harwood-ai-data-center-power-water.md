@@ -1,8 +1,13 @@
 ---
-title: "Harwood welcomes AI investment with developer-funded power upgrades and low-water cooling"
+title: "Harwood, ND welcomes AI investment with developer-funded power upgrades and low-water cooling"
 description: "Utilities say the developer will pay for needed electrical infrastructure improvements. Closed-loop cooling will eliminate consumptive water use for equipment cooling, with other water consumption expected below one household’s use per building."
 date: 2026-11-06
-section: ai
+section: data-centers
+keyFacts:
+  - "Cass County Electric says the developer will pay for the necessary electrical infrastructure improvements."
+  - "Applied Digital projects roughly $1.65 million in annual property taxes for Harwood’s city government at full buildout in 2028."
+  - "Closed-loop cooling eliminates consumptive water use for equipment cooling, and utilities expect other water consumption to be less than that of one single-family home per building."
+  - "Applied Digital expects more than 200 full-time employees when the campus is fully operational, plus contractors."
 image: ../../assets/articles/polaris-forge-2-rendering.jpg
 imageAlt: "Aerial rendering of a large white-roofed data center building surrounded by green fields, ponds, and electrical equipment."
 imageCaption: "A rendering of Applied Digital's Polaris Forge 2 campus near Harwood, ND. Rendering: Applied Digital."

@@ -33,7 +33,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: "Schibsted Grotesk",
       cssVariable: "--font-sans",
-      weights: [400, 500, 600, 700],
+      weights: [400, 500, 600, 700, 900],
       styles: ["normal", "italic"],
     },
   ],

@@ -31,8 +31,18 @@ interface Props {
 }
 
 const { article, related } = Astro.props;
-const { title, description, date, updated, section, author, image, imageAlt, imageCaption } =
-  article.data;
+const {
+  title,
+  description,
+  date,
+  updated,
+  section,
+  keyFacts,
+  author,
+  image,
+  imageAlt,
+  imageCaption,
+} = article.data;
 const { Content } = await render(article);
 
 const crop = async (width: number, height: number) =>
@@ -92,6 +102,20 @@ const schema = [
           />
           {imageCaption && <figcaption>{imageCaption}</figcaption>}
         </figure>
+      )
+    }
+    {
+      keyFacts && (
+        <section class="key-facts" aria-labelledby="key-facts">
+          <h2 id="key-facts" class="label">
+            Key facts
+          </h2>
+          <ul>
+            {keyFacts.map((fact) => (
+              <li>{fact}</li>
+            ))}
+          </ul>
+        </section>
       )
     }
     <div class="prose"><Content /></div>

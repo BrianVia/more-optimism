@@ -8,7 +8,9 @@ title: Headline
 description: One or two sentence summary. Shown under the headline and in share cards.
 date: 2026-11-06
 updated: 2026-11-07 # optional, only when the story really changed
-section: ai # ai, technology, science, health, work, or society
+section: ai # ai, data-centers, technology, science, health, work, or society
+keyFacts: # optional, 4 at most, shown above the story. Keep every source qualifier.
+  - One short fact from the story
 author: Name # optional
 authorUrl: https://example.com/name # optional
 image: ../../assets/articles/<slug>.jpg # optional, at least 1600px wide
