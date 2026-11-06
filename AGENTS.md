@@ -25,6 +25,10 @@ Use a lowercase slug. The newest article becomes the lead story. A section appea
 
 Run `pnpm format`, `pnpm check`, then `pnpm run deploy`. Plain `pnpm deploy` is a different, built-in pnpm command.
 
+## X embeds
+
+Put the post where it belongs in the Markdown as a `figure.x-embed` holding a `blockquote.twitter-tweet`, with the post text and a link to it. See the Harwood article. That quote is the fallback when X is blocked. The caption must say who posted it and whether they are an interested party. `src/pages/articles/[id].astro` loads X's script only when the embed nears the screen.
+
 ## SEO
 
 `pnpm check` ends with `scripts/audit-seo.mjs`, which fails the build on any missing or broken SEO tag. Every page must keep its own title, description, canonical, share image, and JSON-LD. Articles without a photo get a generated card from `src/pages/og/[...path].png.ts`. JSON-LD lives in `src/lib/schema.ts`.

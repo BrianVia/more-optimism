@@ -15,6 +15,11 @@ imageCaption: "A rendering of Applied Digital's Polaris Forge 2 campus near Harw
 
 The AI data center under construction near Harwood, North Dakota, comes with utility commitments that deserve attention. The developer will pay for needed electrical upgrades, and the cooling design avoids consumptive water use for equipment cooling. Mayor Blake Hankey also expects jobs and property-tax revenue that can help the city repair roads and sewer infrastructure.
 
+<figure class="x-embed">
+<figcaption>Applied Digital president and co-founder Jason Zhang posted this on X about Mayor Blake Hankey's FOX Business interview. It is a company executive's post, not independent reporting.</figcaption>
+<blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en" dir="ltr">Data centers done the right way—with community partnership and lasting local benefits.<br><br>Thank you, Mayor Blake Hankey, for sharing Harwood’s story on FOX Business.</p>— Jason Zhang (@realjasonzhang), Applied Digital president and co-founder. <a href="https://x.com/realjasonzhang/status/2118738569674272942">View the post on X, November 6, 2026</a></blockquote>
+</figure>
+
 [Cass County Electric Cooperative](https://casscountyelectric.com/data-center) and [Minnkota](https://minnkota.com/minnkota-website/our-press/data-center-faqs) say the campus will use closed-loop cooling that eliminates consumptive water use for equipment cooling. They expect other water consumption to be less than that of one single-family home per building. That is different from saying the entire project uses no water.
 
 Cass County Electric also says the developer will pay for the necessary electrical infrastructure improvements. That addresses who pays for those improvements, but it is not a guarantee about future residential electricity rates.

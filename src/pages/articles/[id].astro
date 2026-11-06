@@ -135,3 +135,25 @@ const schema = [
     )
   }
 </Layout>
+
+<script>
+  // X's script is heavy, so it only loads as an embed nears the screen. If it never loads or is
+  // blocked, the embed stays as a plain quote with a link to the post.
+  const embeds = document.querySelectorAll<HTMLElement>("blockquote.twitter-tweet");
+  const theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      document.head.append(script);
+    },
+    { rootMargin: "600px" },
+  );
+  embeds.forEach((embed) => {
+    embed.dataset.theme = theme;
+    observer.observe(embed);
+  });
+</script>
