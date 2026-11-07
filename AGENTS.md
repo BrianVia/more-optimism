@@ -25,6 +25,8 @@ Use a lowercase slug. The newest article becomes the lead story. A section appea
 
 Run `pnpm format`, `pnpm check`, then `pnpm run deploy`. Plain `pnpm deploy` is a different, built-in pnpm command.
 
+`keyFacts` and `imageCaption` support `[text](https://...)` links. The caption shows wherever the image appears, so it must carry any required credit. Licensed images need the author, source link, and license link, and the site crops images, so never call one unaltered.
+
 ## X embeds
 
 Put the post where it belongs in the Markdown as a `figure.x-embed` holding a `blockquote.twitter-tweet`, with the post text and a link to it. See the Harwood article. That quote is the fallback when X is blocked. The caption must say who posted it and whether they are an interested party. `src/pages/articles/[id].astro` loads X's script only when the embed nears the screen.

@@ -3,7 +3,14 @@ import { Image } from "astro:assets";
 import StoryCard from "../components/StoryCard.astro";
 import Layout from "../layouts/Layout.astro";
 import { websiteNode } from "../lib/schema";
-import { SECTIONS, articlePath, formatDate, getArticles, sectionPath } from "../lib/site";
+import {
+  SECTIONS,
+  articlePath,
+  formatDate,
+  getArticles,
+  inlineLinks,
+  sectionPath,
+} from "../lib/site";
 
 // ponytail: the front page caps at 31 stories. Older ones stay reachable from section pages.
 // Add an archive page when a section gets too long to scroll.
@@ -27,6 +34,7 @@ const more = rest.slice(6);
             <p class="dek">{lead.data.description}</p>
             <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date)}</time>
             {lead.data.image && (
+              <>
               <a href={articlePath(lead)}>
                 <Image
                   src={lead.data.image}
@@ -37,6 +45,10 @@ const more = rest.slice(6);
                   fetchpriority="high"
                 />
               </a>
+                {lead.data.imageCaption && (
+                  <p class="image-credit" set:html={inlineLinks(lead.data.imageCaption)} />
+                )}
+              </>
             )}
           </article>
           {rail.length > 0 && (

@@ -67,6 +67,12 @@ export const sectionCardPath = (section: Section) => `/og/section/${section}.png
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 export const formatDate = (date: Date) => dateFormat.format(date);
 
+// Key facts and captions are short frontmatter strings, so they only support [text](https://...).
+export function inlineLinks(text: string): string {
+  const escaped = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+  return escaped.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+
 export function readingMinutes(article: Article): number {
   const words = article.body?.trim().split(/\s+/).length ?? 0;
   return Math.max(1, Math.round(words / 225));

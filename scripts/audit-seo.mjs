@@ -50,6 +50,7 @@ for (const page of pages) {
   const robots = attr(html, "robots");
   const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
 
+  if (html.includes("](http")) problems.push(`${page}: unrendered Markdown link`);
   if (!title) problems.push(`${page}: no title`);
   if (!description) problems.push(`${page}: no description`);
   for (const tag of [

@@ -12,6 +12,7 @@ import {
   formatDate,
   getArticles,
   getRelated,
+  inlineLinks,
   readingMinutes,
   sectionPath,
   type Article,
@@ -100,7 +101,7 @@ const schema = [
             loading="eager"
             fetchpriority="high"
           />
-          {imageCaption && <figcaption>{imageCaption}</figcaption>}
+          {imageCaption && <figcaption set:html={inlineLinks(imageCaption)} />}
         </figure>
       )
     }
@@ -112,7 +113,7 @@ const schema = [
           </h2>
           <ul>
             {keyFacts.map((fact) => (
-              <li>{fact}</li>
+              <li set:html={inlineLinks(fact)} />
             ))}
           </ul>
         </section>
